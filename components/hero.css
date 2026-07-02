@@ -1,0 +1,44 @@
+/* ─── Hero slide animation ─────────────────────────────────────────────────── */
+
+.hero-slide {
+  opacity: 0;
+  transform: scale(1);
+  animation: heroFadeZoom 36s linear infinite;
+  will-change: opacity, transform;
+}
+
+@keyframes heroFadeZoom {
+  0% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  8% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.045);
+  }
+  33.333% {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+
+/* ─── Reduced motion ───────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide {
+    animation: none;
+    opacity: 0;
+    transform: none;
+  }
+
+  .hero-slide:first-child {
+    opacity: 1;
+  }
+}

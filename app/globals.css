@@ -1,0 +1,268 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white text-brand-black;
+  }
+}
+
+@layer components {
+  .btn-red {
+    @apply bg-brand-red hover:bg-brand-red-dark text-white font-semibold px-7 py-4 rounded-full transition-all duration-300 inline-flex items-center justify-center text-center tracking-[0.08em] uppercase shadow-[0_14px_30px_rgba(0,0,0,0.18)] hover:-translate-y-0.5;
+  }
+  .btn-wa {
+    @apply bg-wa hover:bg-green-600 text-white font-semibold px-7 py-4 rounded-full transition-all duration-300 inline-flex items-center justify-center gap-2 tracking-[0.08em] uppercase shadow-[0_14px_30px_rgba(0,0,0,0.14)] hover:-translate-y-0.5;
+  }
+  .section-heading {
+    @apply font-display text-5xl text-brand-black mb-5 leading-[0.92] tracking-tight;
+  }
+  .section-label {
+    @apply text-[0.68rem] font-semibold uppercase tracking-[0.42em] text-brand-red mb-4 block;
+  }
+  .input-field {
+    @apply w-full border border-brand-red/40 rounded-lg px-4 py-3 text-sm bg-white focus:outline-none focus:border-brand-red transition-colors placeholder:text-brand-grey/50;
+  }
+}
+
+/* ─── Material surface system ──────────────────────────────────────────────── */
+
+.material-surface {
+  position: relative;
+  isolation: isolate;
+}
+
+.material-surface > * {
+  position: relative;
+  z-index: 1;
+}
+
+.material-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--material-opacity, 0.5);
+  background-image: var(--material-pattern);
+  background-size: var(--material-size, auto);
+  background-position: var(--material-position, center);
+}
+
+/* ─── Construction canvas ──────────────────────────────────────────────────── */
+
+.construction-canvas {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(180deg, #ffffff 0%, #faf9f8 40%, #f5f4f2 100%);
+}
+
+.construction-canvas > * {
+  position: relative;
+  z-index: 1;
+}
+
+.construction-canvas::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.45;
+  background-image:
+    radial-gradient(circle at 18% 24%, rgba(192, 32, 26, 0.05) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 72% 50%, rgba(192, 32, 26, 0.035) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 45% 76%, rgba(192, 32, 26, 0.03) 0 1px, transparent 1.5px);
+  background-size: 52px 52px, 66px 66px, 58px 58px;
+}
+
+.construction-canvas::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.6;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.6), transparent 30%, transparent 75%, rgba(192, 32, 26, 0.02));
+}
+
+/* ─── Construction section frame ───────────────────────────────────────────── */
+
+.construction-section-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.62;
+  background-image:
+    linear-gradient(to right, rgba(12, 36, 60, 0.14) 0 18px, transparent 18px 100%),
+    linear-gradient(to bottom, rgba(12, 36, 60, 0.14) 0 18px, transparent 18px 100%),
+    linear-gradient(to left, rgba(12, 36, 60, 0.14) 0 18px, transparent 18px 100%),
+    linear-gradient(to bottom, rgba(12, 36, 60, 0.14) 0 18px, transparent 18px 100%),
+    linear-gradient(to right, rgba(12, 36, 60, 0.12) 0 18px, transparent 18px 100%),
+    linear-gradient(to top, rgba(12, 36, 60, 0.12) 0 18px, transparent 18px 100%),
+    linear-gradient(to left, rgba(12, 36, 60, 0.12) 0 18px, transparent 18px 100%),
+    linear-gradient(to top, rgba(12, 36, 60, 0.12) 0 18px, transparent 18px 100%),
+    linear-gradient(90deg, rgba(14, 44, 74, 0.05), transparent 25%, transparent 75%, rgba(14, 44, 74, 0.05));
+  background-size:
+    18px 1px,
+    1px 18px,
+    18px 1px,
+    1px 18px,
+    18px 1px,
+    1px 18px,
+    18px 1px,
+    1px 18px,
+    100% 100%;
+  background-position:
+    20px 18px,
+    18px 20px,
+    calc(100% - 20px) 18px,
+    calc(100% - 18px) 20px,
+    20px calc(100% - 18px),
+    18px calc(100% - 20px),
+    calc(100% - 20px) calc(100% - 18px),
+    calc(100% - 18px) calc(100% - 20px),
+    0 0;
+  background-repeat: no-repeat;
+}
+
+/* ─── Material variants ────────────────────────────────────────────────────── */
+
+.material-concrete {
+  --material-opacity: 0.36;
+  --material-pattern:
+    radial-gradient(circle at 18% 22%, rgba(24, 24, 24, 0.08) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 72% 48%, rgba(16, 16, 16, 0.06) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 46% 78%, rgba(16, 16, 16, 0.045) 0 1px, transparent 1.5px),
+    linear-gradient(120deg, rgba(0, 0, 0, 0.025), rgba(255, 255, 255, 0.06));
+  --material-size: 58px 58px, 72px 72px, 64px 64px, 100% 100%;
+}
+
+.material-blueprint {
+  --material-opacity: 0.4;
+  --material-pattern:
+    repeating-linear-gradient(0deg, rgba(10, 44, 71, 0.08) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(90deg, rgba(10, 44, 71, 0.075) 0 1px, transparent 1px 26px),
+    linear-gradient(130deg, rgba(255, 255, 255, 0.24), rgba(23, 68, 102, 0.08));
+  --material-size: auto, auto, 100% 100%;
+}
+
+.material-steel {
+  --material-opacity: 0.34;
+  --material-pattern:
+    repeating-linear-gradient(105deg, rgba(30, 34, 39, 0.06) 0 1px, transparent 1px 6px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.03) 38%, rgba(255, 255, 255, 0.05));
+  --material-size: auto, 100% 100%;
+}
+
+.material-paper {
+  --material-opacity: 0.35;
+  --material-pattern:
+    repeating-linear-gradient(0deg, rgba(28, 32, 36, 0.05) 0 1px, transparent 1px 28px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.12), rgba(28, 32, 36, 0.035));
+  --material-size: auto, 100% 100%;
+}
+
+/* ─── Scroll reveal ───────────────────────────────────────────────────────── */
+
+/* ─── Reveal: cards (existing) ────────────────────────────────────────────── */
+
+.service-card-reveal {
+  opacity: 0;
+  transform: translateY(30px) scale(0.985);
+  transition:
+    opacity 650ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.service-card-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ─── Reveal: fade up (headings, labels, paragraphs) ──────────────────────── */
+
+.reveal-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 800ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Reveal: fade in (subtle, for dividers / accents) ────────────────────── */
+
+.reveal-fade {
+  opacity: 0;
+  transition: opacity 900ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity;
+}
+
+.reveal-fade.is-visible {
+  opacity: 1;
+}
+
+/* ─── Mobile overrides ─────────────────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .material-surface::before {
+    opacity: calc(var(--material-opacity, 0.5) * 0.84);
+  }
+
+  .construction-canvas::before {
+    background-image:
+      radial-gradient(circle at 18% 24%, rgba(192, 32, 26, 0.04) 0 1px, transparent 1.4px),
+      radial-gradient(circle at 72% 50%, rgba(192, 32, 26, 0.03) 0 1px, transparent 1.5px);
+    background-size: 52px 52px, 66px 66px;
+  }
+
+  .construction-canvas::after {
+    opacity: 0.55;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.5), transparent 28%, transparent 78%, rgba(192, 32, 26, 0.015));
+  }
+
+  .construction-section-frame::after {
+    opacity: 0.5;
+    background-position:
+      12px 12px,
+      12px 12px,
+      calc(100% - 12px) 12px,
+      calc(100% - 12px) 12px,
+      12px calc(100% - 12px),
+      12px calc(100% - 12px),
+      calc(100% - 12px) calc(100% - 12px),
+      calc(100% - 12px) calc(100% - 12px),
+      0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card-reveal,
+  .service-card-reveal.is-visible,
+  .reveal-up,
+  .reveal-up.is-visible,
+  .reveal-fade,
+  .reveal-fade.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
